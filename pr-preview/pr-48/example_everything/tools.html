@@ -71,6 +71,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#simulate-research-query">simulate-research-query</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#trigger-sampling-request-async">trigger-sampling-request-async</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#trigger-elicitation-request-async">trigger-elicitation-request-async</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#trigger-event">trigger-event</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="prompts.html">Prompts</a></li>
@@ -849,6 +850,56 @@
   <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"object"</span><span class="p">,</span>
   <span class="s2">"$schema"</span><span class="p">:</span> <span class="s2">"https://json-schema.org/draft/2020-12/schema"</span><span class="p">,</span>
   <span class="s2">"properties"</span><span class="p">:</span> <span class="p">{}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Annotations:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+  <span class="s2">"title"</span><span class="p">:</span> <span class="n">null</span><span class="p">,</span>
+  <span class="s2">"readOnlyHint"</span><span class="p">:</span> <span class="n">false</span><span class="p">,</span>
+  <span class="s2">"destructiveHint"</span><span class="p">:</span> <span class="n">false</span><span class="p">,</span>
+  <span class="s2">"idempotentHint"</span><span class="p">:</span> <span class="n">false</span><span class="p">,</span>
+  <span class="s2">"openWorldHint"</span><span class="p">:</span> <span class="n">false</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="trigger-event">
+<h2>trigger-event<a class="headerlink" href="#trigger-event" title="Link to this heading"></a></h2>
+<p><em>Raises the Events extension’s custom-event on every open events/stream subscribed to it. With kind error it sends a recoverable notifications/events/error instead, and with kind terminate it ends those subscriptions with notifications/events/terminated.</em></p>
+<p>Input schema:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+  <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"object"</span><span class="p">,</span>
+  <span class="s2">"$schema"</span><span class="p">:</span> <span class="s2">"https://json-schema.org/draft/2020-12/schema"</span><span class="p">,</span>
+  <span class="s2">"properties"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">"kind"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="s2">"default"</span><span class="p">:</span> <span class="s2">"event"</span><span class="p">,</span>
+      <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"event: deliver a custom-event occurrence; error: send notifications/events/error and keep the streams open; terminate: send notifications/events/terminated and close the streams"</span><span class="p">,</span>
+      <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"string"</span><span class="p">,</span>
+      <span class="s2">"enum"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"event"</span><span class="p">,</span>
+        <span class="s2">"error"</span><span class="p">,</span>
+        <span class="s2">"terminate"</span>
+      <span class="p">]</span>
+    <span class="p">},</span>
+    <span class="s2">"message"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="s2">"default"</span><span class="p">:</span> <span class="s2">"Hello from trigger-event"</span><span class="p">,</span>
+      <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"The event's message, or the reason given for an error or termination"</span><span class="p">,</span>
+      <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"string"</span><span class="p">,</span>
+      <span class="s2">"minLength"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+      <span class="s2">"maxLength"</span><span class="p">:</span> <span class="mi">500</span>
+    <span class="p">},</span>
+    <span class="s2">"severity"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="s2">"default"</span><span class="p">:</span> <span class="s2">"info"</span><span class="p">,</span>
+      <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"The event's severity, matched against each stream's minSeverity (kind event only)"</span><span class="p">,</span>
+      <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"string"</span><span class="p">,</span>
+      <span class="s2">"enum"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"info"</span><span class="p">,</span>
+        <span class="s2">"warning"</span><span class="p">,</span>
+        <span class="s2">"error"</span>
+      <span class="p">]</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
